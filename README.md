@@ -122,6 +122,12 @@ O `vercel.json` preserva os arquivos estáticos do PWA e encaminha as rotas do n
 
 Abra o endereço HTTPS pelo navegador. No Android ou no computador, utilize a opção **Instalar aplicativo** quando disponível. No iPhone, abra o menu **Compartilhar** do Safari e selecione **Adicionar à Tela de Início**. Quando a internet estiver indisponível, o PWA mostra uma página de reconexão. Conteúdo privado, autenticação e formulários requerem conexão.
 
+## APK Android pelo GitHub Actions
+
+O workflow **Build Android APK** gera um APK de depuração e o disponibiliza por 14 dias como artefato da execução. Antes da primeira execução, em **Settings → Secrets and variables → Actions**, cadastre `VITE_SUPABASE_URL` como variável do repositório e `VITE_SUPABASE_PUBLISHABLE_KEY` como segredo. `VITE_VAPID_PUBLIC_KEY` é opcional e pode ser cadastrado como variável. A chave `service_role` nunca deve ser usada nesse build.
+
+Depois, abra **Actions → Build Android APK → Run workflow**. Quando a execução terminar com sucesso, abra a execução e baixe `obpc-vila-mineirao-apk` em **Artifacts**. Esse APK instala para testes; publicação na Play Store requer uma versão assinada com a chave de publicação da igreja.
+
 ## Verificação
 
 ```sh

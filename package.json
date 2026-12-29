@@ -13,6 +13,8 @@
     "test": "node --experimental-strip-types --test tests/*.test.mjs"
   },
   "dependencies": {
+    "@capacitor/android": "8.7.2",
+    "@capacitor/core": "8.7.2",
     "@supabase/supabase-js": "2.95.3",
     "lucide-react": "0.562.0",
     "qrcode": "1.5.4",
@@ -22,6 +24,8 @@
     "tus-js-client": "4.3.1"
   },
   "devDependencies": {
+    "@capacitor/assets": "4.0.0",
+    "@capacitor/cli": "8.7.2",
     "@electric-sql/pglite": "0.6.3",
     "@tailwindcss/vite": "4.1.18",
     "@types/qrcode": "1.5.6",
