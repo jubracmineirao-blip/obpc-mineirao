@@ -1,0 +1,47 @@
+import assert from 'node:assert/strict'
+import fs from 'node:fs/promises'
+import {chromium} from 'playwright-core'
+const browser=await chromium.launch({channel:'msedge',headless:true})
+await fs.mkdir('tests/artifacts',{recursive:true})
+try{
+ for(const width of [390,1280]){
+  const ctx=await browser.newContext({viewport:{width,height:900},permissions:['clipboard-read','clipboard-write'],serviceWorkers:'block'})
+  const page=await ctx.newPage();page.setDefaultTimeout(30000)
+  const issues=[];page.on('pageerror',e=>issues.push(e.message))
+  await page.goto('http://127.0.0.1:5173/')
+  await page.getByRole('link',{name:'Sou membro'}).waitFor()
+  await page.getByRole('status',{name:'Inicializando aplicativo'}).waitFor({state:'hidden'})
+  assert.equal(await page.getByRole('link',{name:'Conhecer a igreja',exact:true}).count(),0)
+  await page.screenshot({path:'tests/artifacts/entrada-'+width+'.png',fullPage:true})
+  await page.getByRole('link',{name:'Sou visitante'}).click()
+  await page.getByRole('heading',{name:'Calendário da igreja'}).waitFor()
+  await page.getByRole('heading',{name:'Pastores',exact:true}).waitFor()
+  for(const name of ['Acesso rápido','Onde estamos','Versículo do dia'])assert.equal(await page.getByRole('heading',{name,exact:true}).count(),0)
+  assert.equal(await page.locator('nav a[href="/app/agenda"],nav a[href="/app/ao-vivo"],nav a[href="/app/favoritos"],nav a[href="/app/escalas"]').count(),0)
+  assert.equal(await page.locator('nav a[href="/app/louvor"]').count(),0)
+  await page.waitForFunction(()=>!document.body.innerText.includes('Carregando'))
+  await page.screenshot({path:'tests/artifacts/inicio-'+width+'.png',fullPage:true})
+  await page.goto('http://127.0.0.1:5173/app/redes-sociais')
+  await page.getByRole('link',{name:'Instagram'}).waitFor()
+  assert.equal(await page.locator('.social-links a').count(),5)
+  await page.goto('http://127.0.0.1:5173/app/contribuicoes')
+  await page.getByText('obpcmineirao23@gmail.com',{exact:true}).waitFor()
+  await page.getByRole('button',{name:'Copiar chave PIX',exact:true}).click()
+  await page.getByText('Copiado com sucesso!',{exact:true}).waitFor()
+  const pasted=await page.evaluate(async()=>{const el=document.createElement('input');document.body.append(el);el.value=await navigator.clipboard.readText();const value=el.value;el.remove();return value})
+  assert.equal(pasted,'obpcmineirao23@gmail.com')
+  await page.getByLabel('Valor em reais').fill('20,50')
+  await page.getByRole('button',{name:'Gerar PIX com este valor'}).click()
+  await page.getByRole('img',{name:'QR Code PIX com o valor escolhido'}).waitFor()
+  const payload=await page.getByLabel('PIX Copia e Cola',{exact:true}).inputValue()
+  assert.ok(payload.startsWith('000201')&&payload.includes('540520.50'))
+  await page.getByRole('button',{name:'Copiar código PIX'}).click()
+  assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),payload)
+  await page.screenshot({path:'tests/artifacts/pix-'+width+'.png',fullPage:true})
+  await page.goto('http://127.0.0.1:5173/app/igreja');await page.waitForURL('**/app')
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false)
+  assert.deepEqual(issues,[])
+  await ctx.close();console.log('Visitante, navegação e cópia PIX: '+width+'px OK')
+ }
+}finally{await browser.close()}
+

@@ -1,0 +1,8 @@
+Biblica® Open Nova Bíblia Viva™
+Copyright © 2007, 2010 by Biblica, Inc.
+“Biblica” é uma marca registrada na Oficina de Patentes e Marcas dos Estados Unidos por Biblica, Inc. Usado com permissão.
+Creative Commons Atribuição-CompartilhaIgual 4.0 Internacional: https://creativecommons.org/licenses/by-sa/4.0/
+The original Work by its copyright holders is available for free at www.biblica.com and open.bible.
+Fonte: https://ebible.org/poronbv/copyright.htm
+Texto VPL: https://ebible.org/Scriptures/poronbv_vpl.zip
+Conversão de formato VPL para JSON, sem reescrita de versículos. Notas e títulos editoriais não constam no VPL; permanecem na edição original. Lacunas numéricas da fonte são marcadas sem reconstrução. JSON e contribuição de conversão distribuídos sob CC BY-SA 4.0. O licenciante não endossa este aplicativo.

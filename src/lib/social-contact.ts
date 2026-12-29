@@ -1,0 +1,1 @@
+export function socialWhatsApp(address:string,message:string){try{const url=new URL(address);if(url.protocol!=='https:'||!['wa.me','api.whatsapp.com','web.whatsapp.com'].includes(url.hostname))return '';url.searchParams.set('text',message);return url.href}catch{return ''}}

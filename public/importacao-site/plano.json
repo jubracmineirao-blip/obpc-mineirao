@@ -1,0 +1,339 @@
+{
+  "version": "2026-12-26-department-gallery",
+  "church": {
+    "logo": "/importacao-site/0-0.img",
+    "banner": "/importacao-site/0-1.img",
+    "pastors": "/importacao-site/0-4.img"
+  },
+  "departments": [
+    {
+      "title": "MENIBRAC",
+      "source": "https://sites.google.com/view/obpc-vila-mineirao/departamentos/menibrac",
+      "logo": "/importacao-site/2-0.img",
+      "leadership": "/importacao-site/2-1.img",
+      "vice": null,
+      "photos": [
+        "/importacao-site/2-2.img",
+        "/importacao-site/2-3.img",
+        "/importacao-site/2-4.img"
+      ]
+    },
+    {
+      "title": "JUBRAC",
+      "source": "https://sites.google.com/view/obpc-vila-mineirao/departamentos/jubrac",
+      "logo": "/importacao-site/3-0.img",
+      "leadership": "/importacao-site/3-1.img",
+      "vice": null,
+      "photos": [
+        "/importacao-site/3-2.img",
+        "/importacao-site/3-3.img",
+        "/importacao-site/3-4.img",
+        "/importacao-site/3-5.img",
+        "/importacao-site/3-6.img",
+        "/importacao-site/3-7.img",
+        "/importacao-site/3-8.img"
+      ]
+    },
+    {
+      "title": "UFEBRAC",
+      "source": "https://sites.google.com/view/obpc-vila-mineirao/departamentos/ufebrac",
+      "logo": "/importacao-site/4-0.img",
+      "leadership": "/importacao-site/4-1.img",
+      "vice": null,
+      "photos": [
+        "/importacao-site/4-2.img",
+        "/importacao-site/4-3.img",
+        "/importacao-site/4-4.img"
+      ]
+    },
+    {
+      "title": "UMASBRAC",
+      "source": "https://sites.google.com/view/obpc-vila-mineirao/departamentos/umasbrac",
+      "logo": "/importacao-site/5-0.img",
+      "leadership": null,
+      "vice": null,
+      "photos": [
+        "/importacao-site/5-1.img",
+        "/importacao-site/5-2.img",
+        "/importacao-site/5-3.img",
+        "/importacao-site/5-4.img",
+        "/importacao-site/5-5.img"
+      ]
+    },
+    {
+      "title": "Louvor",
+      "source": "https://sites.google.com/view/obpc-vila-mineirao/departamentos/louvor",
+      "logo": "/importacao-site/6-0.img",
+      "leadership": null,
+      "vice": null,
+      "photos": [
+        "/importacao-site/fresh-Louvor-02.png",
+        "/importacao-site/fresh-Louvor-03.png",
+        "/importacao-site/fresh-Louvor-04.png",
+        "/importacao-site/fresh-Louvor-05.png",
+        "/importacao-site/fresh-Louvor-06.png",
+        "/importacao-site/fresh-Louvor-08.png",
+        "/importacao-site/fresh-Louvor-09.png",
+        "/importacao-site/fresh-Louvor-10.png",
+        "/importacao-site/fresh-Louvor-11.png",
+        "/importacao-site/fresh-Louvor-13.png",
+        "/importacao-site/fresh-Louvor-14.png",
+        "/importacao-site/fresh-Louvor-15.png",
+        "/importacao-site/fresh-Louvor-16.png",
+        "/importacao-site/fresh-Louvor-18.png"
+      ],
+      "photosOnly": true,
+      "replaceExternalPhotos": true
+    },
+    {
+      "title": "Mídia",
+      "source": "https://sites.google.com/view/obpc-vila-mineirao/departamentos/m%C3%ADdia",
+      "logo": "/importacao-site/7-0.img",
+      "leadership": "/importacao-site/7-1.img",
+      "vice": "/importacao-site/7-2.img",
+      "photos": []
+    },
+    {
+      "title": "Ação Social",
+      "source": "https://sites.google.com/view/obpc-vila-mineirao/departamentos/a%C3%A7%C3%A3o-social",
+      "logo": "/importacao-site/8-0.img",
+      "leadership": "/importacao-site/8-1.img",
+      "vice": null,
+      "photos": []
+    },
+    {
+      "title": "Tocando Para Cristo",
+      "source": "https://sites.google.com/view/obpc-vila-mineirao/departamentos/tocando-para-cristo",
+      "logo": "/importacao-site/9-0.img",
+      "leadership": "/importacao-site/9-1.img",
+      "vice": null,
+      "photos": [
+        "/importacao-site/25-2.img",
+        "/importacao-site/25-3.img",
+        "/importacao-site/25-4.img"
+      ]
+    },
+    {
+      "title": "Intercessão",
+      "source": "https://sites.google.com/view/obpc-vila-mineirao/departamentos/intercess%C3%A3o",
+      "logo": "/importacao-site/10-0.img",
+      "leadership": null,
+      "vice": null,
+      "photos": [
+        "/importacao-site/fresh-Intercessao-03.img"
+      ],
+      "photosOnly": true,
+      "replaceExternalPhotos": true
+    },
+    {
+      "title": "Culto no Lar",
+      "source": "https://sites.google.com/view/obpc-vila-mineirao/departamentos/culto-no-lar",
+      "logo": "/importacao-site/11-0.img",
+      "leadership": null,
+      "vice": null,
+      "photos": [
+        "/importacao-site/fresh-Culto-no-Lar-02.img",
+        "/importacao-site/fresh-Culto-no-Lar-03.img",
+        "/importacao-site/fresh-Culto-no-Lar-04.img",
+        "/importacao-site/fresh-Culto-no-Lar-05.img",
+        "/importacao-site/fresh-Culto-no-Lar-06.img",
+        "/importacao-site/fresh-Culto-no-Lar-07.img",
+        "/importacao-site/fresh-Culto-no-Lar-08.img",
+        "/importacao-site/fresh-Culto-no-Lar-09.img",
+        "/importacao-site/fresh-Culto-no-Lar-10.img"
+      ],
+      "photosOnly": true,
+      "replaceExternalPhotos": true
+    }
+  ],
+  "actions": [
+    {
+      "title": "Doação de sangue",
+      "status": "completed",
+      "description": "Um gesto simples, uma vida salva.",
+      "month": "2026-01-01",
+      "source": "https://sites.google.com/view/obpc-vila-mineirao/a%C3%A7%C3%A3o-social/janeiro",
+      "cover": "/importacao-site/13-0.img",
+      "photos": [
+        "/importacao-site/13-1.img",
+        "/importacao-site/13-2.img",
+        "/importacao-site/13-3.img",
+        "/importacao-site/13-4.img",
+        "/importacao-site/13-5.img",
+        "/importacao-site/13-6.img",
+        "/importacao-site/13-7.img",
+        "/importacao-site/13-8.img"
+      ]
+    },
+    {
+      "title": "Orientação financeira",
+      "status": "completed",
+      "description": "Tarde de orientação financeira divulgada no registro oficial de fevereiro.",
+      "month": "2026-02-01",
+      "source": "https://sites.google.com/view/obpc-vila-mineirao/a%C3%A7%C3%A3o-social/fevereiro",
+      "cover": "/importacao-site/14-0.img",
+      "photos": [
+        "/importacao-site/14-1.img"
+      ]
+    },
+    {
+      "title": "Campanha de arrecadação e visita à Casa dos Velhinhos",
+      "status": "completed",
+      "description": "Campanha concluída, conforme divulgação oficial de março.",
+      "month": "2026-03-01",
+      "source": "https://sites.google.com/view/obpc-vila-mineirao/a%C3%A7%C3%A3o-social/mar%C3%A7o",
+      "cover": "/importacao-site/15-0.img",
+      "photos": [
+        "/importacao-site/15-1.img",
+        "/importacao-site/15-2.img",
+        "/importacao-site/15-3.img",
+        "/importacao-site/15-4.img",
+        "/importacao-site/15-5.img",
+        "/importacao-site/15-6.img",
+        "/importacao-site/15-7.img",
+        "/importacao-site/15-8.img",
+        "/importacao-site/15-9.img",
+        "/importacao-site/15-10.img"
+      ]
+    },
+    {
+      "title": "Conscientização e inclusão",
+      "status": "completed",
+      "description": "Ação de abril concluída, conforme divulgação oficial.",
+      "month": "2026-04-01",
+      "source": "https://sites.google.com/view/obpc-vila-mineirao/a%C3%A7%C3%A3o-social/abril",
+      "cover": "/importacao-site/16-0.img",
+      "photos": [
+        "/importacao-site/16-1.img",
+        "/importacao-site/16-2.img",
+        "/importacao-site/16-3.img",
+        "/importacao-site/16-4.img",
+        "/importacao-site/16-5.img",
+        "/importacao-site/16-6.img",
+        "/importacao-site/16-7.img",
+        "/importacao-site/16-8.img",
+        "/importacao-site/16-9.img",
+        "/importacao-site/16-10.img",
+        "/importacao-site/16-11.img"
+      ]
+    },
+    {
+      "title": "Feira de profissões — alteração de programação",
+      "status": "changed",
+      "description": "A publicação de maio informa a transferência da Feira de Profissões para julho.",
+      "month": "2026-05-01",
+      "source": "https://sites.google.com/view/obpc-vila-mineirao/a%C3%A7%C3%A3o-social/maio",
+      "cover": "/importacao-site/17-0.img",
+      "photos": []
+    },
+    {
+      "title": "Agasalho e sopa",
+      "status": "completed",
+      "description": "Registros da preparação e distribuição de sopa e agasalhos.",
+      "month": "2026-06-01",
+      "source": "https://sites.google.com/view/obpc-vila-mineirao/a%C3%A7%C3%A3o-social/junho",
+      "cover": "/importacao-site/18-0.img",
+      "photos": [
+        "/importacao-site/18-1.img",
+        "/importacao-site/18-2.img",
+        "/importacao-site/18-3.img",
+        "/importacao-site/18-4.img",
+        "/importacao-site/18-5.img",
+        "/importacao-site/18-6.img",
+        "/importacao-site/18-7.img",
+        "/importacao-site/18-8.img",
+        "/importacao-site/18-9.img",
+        "/importacao-site/18-10.img",
+        "/importacao-site/18-11.img"
+      ]
+    },
+    {
+      "title": "Feira de profissões",
+      "status": "completed",
+      "description": "Ação de julho concluída, conforme divulgação oficial.",
+      "month": "2026-07-01",
+      "source": "https://sites.google.com/view/obpc-vila-mineirao/a%C3%A7%C3%A3o-social/julho",
+      "cover": "/importacao-site/19-0.img",
+      "photos": [
+        "/importacao-site/19-1.img",
+        "/importacao-site/19-2.img",
+        "/importacao-site/19-3.img",
+        "/importacao-site/19-4.img",
+        "/importacao-site/19-5.img",
+        "/importacao-site/19-6.img",
+        "/importacao-site/19-7.img",
+        "/importacao-site/19-8.img",
+        "/importacao-site/19-9.img",
+        "/importacao-site/19-10.img",
+        "/importacao-site/19-11.img",
+        "/importacao-site/19-12.img",
+        "/importacao-site/19-13.img",
+        "/importacao-site/19-14.img",
+        "/importacao-site/19-15.img",
+        "/importacao-site/19-16.img",
+        "/importacao-site/19-17.img",
+        "/importacao-site/19-18.img",
+        "/importacao-site/19-19.img",
+        "/importacao-site/19-20.img"
+      ]
+    },
+    {
+      "title": "Arrecadação de alimentos para a Acridas",
+      "status": "planned",
+      "description": "Campanha anunciada com arrecadação até 20/08 e visita prevista para o quarto sábado de agosto. O material consultado não confirma a realização.",
+      "month": "2026-08-01",
+      "source": "https://sites.google.com/view/obpc-vila-mineirao/a%C3%A7%C3%A3o-social/agosto",
+      "cover": "/importacao-site/20-0.img",
+      "photos": []
+    },
+    {
+      "title": "Setembro — ação não realizada",
+      "status": "not_completed",
+      "description": "A publicação oficial informa que não houve ação social neste mês.",
+      "month": "2026-09-01",
+      "source": "https://sites.google.com/view/obpc-vila-mineirao/a%C3%A7%C3%A3o-social/setembro",
+      "cover": "/importacao-site/21-0.img",
+      "photos": []
+    },
+    {
+      "title": "Outubro — ação não realizada",
+      "status": "not_completed",
+      "description": "A publicação oficial informa que não houve ação social neste mês.",
+      "month": "2026-10-01",
+      "source": "https://sites.google.com/view/obpc-vila-mineirao/a%C3%A7%C3%A3o-social/outubro",
+      "cover": "/importacao-site/22-0.img",
+      "photos": []
+    },
+    {
+      "title": "Novembro — ação não realizada",
+      "status": "not_completed",
+      "description": "A publicação oficial informa que não houve ação social neste mês.",
+      "month": "2026-11-01",
+      "source": "https://sites.google.com/view/obpc-vila-mineirao/a%C3%A7%C3%A3o-social/novembro",
+      "cover": "/importacao-site/23-0.img",
+      "photos": []
+    },
+    {
+      "title": "Cantata de Natal",
+      "status": "completed",
+      "description": "A Cantata de Natal foi realizada em dezembro de 2026.",
+      "month": "2026-12-01",
+      "source": "https://sites.google.com/view/obpc-vila-mineirao/a%C3%A7%C3%A3o-social/dezembro",
+      "cover": "/importacao-site/24-0.img",
+      "photos": []
+    }
+  ],
+  "missing": [
+    "UMASBRAC: não há retrato individual identificado do líder.",
+    "Louvor: as fotos disponíveis mostram a equipe em atividade, sem identificação individual suficiente para atribuir um retrato.",
+    "Intercessão: o site contém duas logos, sem fotografia da liderança.",
+    "Culto no Lar: o site contém a logo, sem fotografia da liderança.",
+    "QR Code PIX original não foi identificado como arquivo separado; o administrador pode enviá-lo no módulo PIX.",
+    "Cantata de Natal: o acervo local contém artes de divulgação, mas não fotografias identificáveis da realização; nenhuma arte foi tratada como foto do evento."
+  ],
+  "selectedByDefault": [
+    "Culto no Lar",
+    "Intercessão",
+    "Louvor"
+  ]
+}

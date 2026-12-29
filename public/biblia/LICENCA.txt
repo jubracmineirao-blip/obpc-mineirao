@@ -1,0 +1,5 @@
+Bíblia Livre — © 2018 Diego Santos, Mario Sérgio e Marco Teles.
+Creative Commons Atribuição 3.0 Brasil: https://creativecommons.org/licenses/by/3.0/br/
+Fonte: https://ebible.org/porbr2018/copyright.htm
+Download: https://ebible.org/Scriptures/porbr2018_vpl.zip em 24/12/2026.
+Conversão VPL para JSON sem alterar o texto. Marcos 5:18 inclui 5:19 na fonte; Atos 28:29 aparece sem texto na edição. O leitor apresenta notas editoriais para esses casos.
