@@ -5,7 +5,7 @@ export function AppSplash() {
   const [finished, setFinished] = useState(false)
   useEffect(() => {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'reduced'
-    const timer = window.setTimeout(() => setFinished(true), reduced ? 0 : 3200)
+    const timer = window.setTimeout(() => setFinished(true), reduced ? 0 : 6200)
     return () => window.clearTimeout(timer)
   }, [])
   if (finished) return null
