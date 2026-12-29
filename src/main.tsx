@@ -30,7 +30,7 @@ if (backendUrl) {
   document.head.append(link)
 }
 
-function EntryRoute(){const auth=useAuth(),location=useLocation();if(auth.loading)return <Feedback>Verificando sua sessão…</Feedback>;if(auth.session&&location.pathname==='/entrar')return <Navigate to='/app' replace/>;return <Welcome/>}
+function EntryRoute(){const auth=useAuth(),location=useLocation();if(auth.loading)return <Feedback>Verificando sua sessão…</Feedback>;if(auth.session&&auth.profile?.status==='approved'&&location.pathname==='/')return <Navigate to='/app' replace/>;if(auth.session&&location.pathname==='/entrar')return <Navigate to='/app' replace/>;return <Welcome/>}
 function MemberAccess() {
   return <main className="auth-page">
     <Link to="/" className="text-button">{'Voltar ao in\u00edcio'}</Link>
