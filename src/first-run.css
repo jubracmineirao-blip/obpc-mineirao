@@ -1,0 +1,6 @@
+.first-run-preferences{min-height:100svh;display:grid;place-items:center;padding:clamp(1rem,4vw,2.5rem)}
+.first-run-card{width:min(100%,62rem);padding:clamp(1.2rem,4vw,2.4rem);background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.first-run-card>p:not(.eyebrow){max-width:62ch;color:var(--muted)}
+.first-run-card .settings-grid{margin-block:.5rem 1rem}
+.first-run-card .button{min-width:9rem}
+.preference-default{padding:.8rem 1rem;color:var(--muted);background:var(--surface-subtle,#f3f1ea);border:1px solid var(--line);border-radius:10px}

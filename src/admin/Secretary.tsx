@@ -60,7 +60,7 @@ export function SecretaryMembers({approvals=false}:{approvals?:boolean}) {
  if(selected)return <div className="stack">
   <button className="text-button" onClick={()=>{setSelected(undefined);setEdit(false)}}>Voltar aos membros</button>
   {edit?<Editor module={module} row={selected} onSaved={()=>{setSelected(undefined);setEdit(false);data.refresh()}}/>:<section className="panel stack">
-   <MemberPhoto path={selected.share_photo_with_secretary?selected.avatar_path:null} name={value(selected,'full_name')}/><h2>{value(selected,'full_name')}</h2>
+   <MemberPhoto path={approvals&&selected.status==='pending'?selected.avatar_path:selected.share_photo_with_secretary?selected.avatar_path:null} name={value(selected,'full_name')}/><h2>{value(selected,'full_name')}</h2>
    <p>Matrícula {value(selected,'registration_number') || 'a cadastrar'}</p>
    <p>{value(selected,'church_office')}</p><p>Nascimento {formatDate(value(selected,'birth_date')) || 'não informado'}</p>
    <p>Ingresso {formatDate(value(selected,'joined_on')) || 'não informado'}</p>
@@ -85,7 +85,7 @@ export function SecretaryMembers({approvals=false}:{approvals?:boolean}) {
   <Collection data={{rows:data.data.rows,savedAt:undefined,error:data.error,loading:data.loading,refresh:data.refresh}} empty="Nenhum integrante encontrado.">
    <div className="stack">{data.data.rows.map(row=><article key={row.id} className="panel stack">
     <button className="member-result" onClick={()=>setSelected(row)}>
-     <MemberPhoto path={row.share_photo_with_secretary?row.avatar_path:null} name={value(row,'full_name')}/><strong>{value(row,'full_name')}</strong><span>Solicitado em {formatDate(value(row,'created_at'),true) || 'data indisponível'}</span><span>{[value(row,'email'),value(row,'phone')].filter(Boolean).join(' · ') || 'Cadastro sem e-mail ou telefone'}</span>
+     <MemberPhoto path={approvals&&row.status==='pending'?row.avatar_path:row.share_photo_with_secretary?row.avatar_path:null} name={value(row,'full_name')}/><strong>{value(row,'full_name')}</strong><span>Solicitado em {formatDate(value(row,'created_at'),true) || 'data indisponível'}</span>{approvals&&row.status==='pending'&&<span>Nascimento {formatDate(value(row,'birth_date'))||'não informado'}</span>}<span>{[value(row,'email'),value(row,'phone')].filter(Boolean).join(' · ') || 'Solicitação pelo aplicativo'}</span>
     </button>
     {approvals&&row.status==='pending'&&<div className="button-row"><button className="button primary compact" disabled={!!decisionBusy} onClick={()=>void decide(row,'approved')}>{decisionBusy===row.id?'Salvando…':'Aprovar'}</button><button className="button secondary compact" disabled={!!decisionBusy} onClick={()=>void decide(row,'rejected')}>Recusar</button></div>}
    </article>)}</div>

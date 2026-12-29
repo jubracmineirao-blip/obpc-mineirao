@@ -1,8 +1,9 @@
 import {Publication} from './pages/Publication'
-import { lazy, StrictMode, Suspense } from 'react'
+import { lazy, StrictMode, Suspense, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { PendingApprovalNotification } from './components/PendingApprovalNotification'
+import { FirstRunPreferences } from './components/Onboarding'
 import { AuthPage } from './auth/AuthPage'
 import { AuthProvider, useAuth } from './auth/AuthProvider'
 import { Layout, MemberGate } from './components/Layout'
@@ -20,6 +21,7 @@ import { NotificationProvider } from './components/NotificationCenter'
 import { SocialNetworks } from './pages/SocialNetworks'
 import { CompleteProfile } from './pages/CompleteProfile'
 import './styles.css'
+import './first-run.css'
 const backendUrl = import.meta.env.VITE_SUPABASE_URL
 
 if (backendUrl) {
@@ -30,7 +32,7 @@ if (backendUrl) {
   document.head.append(link)
 }
 
-function EntryRoute(){const auth=useAuth(),location=useLocation();if(auth.loading)return <Feedback>Verificando sua sessão…</Feedback>;if(auth.session&&auth.profile?.status==='approved'&&location.pathname==='/')return <Navigate to='/app' replace/>;if(auth.session&&location.pathname==='/entrar')return <Navigate to='/app' replace/>;return <Welcome/>}
+function EntryRoute(){const auth=useAuth(),location=useLocation();const [firstRun,setFirstRun]=useState(()=>{try{return localStorage.getItem('obpc-first-run-preferences-v1')!=='done'}catch{return true}});if(auth.loading)return <Feedback>Verificando sua sessão…</Feedback>;if(auth.session&&auth.profile?.status==='approved'&&location.pathname==='/')return <Navigate to='/app' replace/>;if(auth.session&&location.pathname==='/entrar')return <Navigate to='/app' replace/>;if((!auth.session||auth.session.user.is_anonymous)&&firstRun)return <FirstRunPreferences onContinue={()=>{try{localStorage.setItem('obpc-first-run-preferences-v1','done')}catch{}setFirstRun(false)}}/>;return <Welcome/>}
 function MemberAccess() {
   return <main className="auth-page">
     <Link to="/" className="text-button">{'Voltar ao in\u00edcio'}</Link>

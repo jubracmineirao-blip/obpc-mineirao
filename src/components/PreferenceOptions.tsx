@@ -25,15 +25,11 @@ export function PreferenceOptions({ onboarding = false }: { onboarding?:boolean 
     </section>
     <section className="panel stack">
       <h2>Acessibilidade</h2>
-      <label htmlFor={fontId}>Tamanho do texto</label><select id={fontId} value={preferences.font} onChange={(event) => window.obpcPreferences.set('font',event.target.value)}>
+      {onboarding ? <p className="preference-default">Tamanho das letras do aplicativo: <strong>Padrão (100%)</strong></p> : <><label htmlFor={fontId}>Tamanho do texto</label><select id={fontId} value={preferences.font} onChange={(event) => window.obpcPreferences.set('font',event.target.value)}>
         <option value="standard">Padrão (100%)</option><option value="large">Grande (115%)</option><option value="extra">Extra grande (130%)</option>
-      </select>
+      </select></>}
       <label htmlFor={bibleSizeId}>Tamanho do texto da Bíblia</label><select id={bibleSizeId} value={preferences.bibleSize || "20"} onChange={event=>window.obpcPreferences.set("bibleSize",event.target.value)}><option value="20">Normal</option><option value="24">Grande</option><option value="28">Muito grande</option></select><p className="text-preview" style={{fontSize:Number(preferences.bibleSize||20)}}>Exemplo de leitura da Bíblia.</p>
-      {onboarding ? <fieldset className="choice-group">
-        <legend>Animações</legend>
-        <label className="checkbox preference-choice"><input type="radio" name={group + 'motion'} checked={preferences.motion === 'system'} onChange={() => window.obpcPreferences.set('motion','system')} /> Animações normais</label>
-        <label className="checkbox preference-choice"><input type="radio" name={group + 'motion'} checked={preferences.motion === 'reduced'} onChange={() => window.obpcPreferences.set('motion','reduced')} /> Animações reduzidas</label>
-      </fieldset> : <label className="checkbox preference-choice"><input type="checkbox" checked={preferences.motion === 'reduced'} onChange={(event) => window.obpcPreferences.set('motion',event.target.checked ? 'reduced' : 'system')} /> Reduzir animações</label>}
+      {!onboarding && <label className="checkbox preference-choice"><input type="checkbox" checked={preferences.motion === 'reduced'} onChange={(event) => window.obpcPreferences.set('motion',event.target.checked ? 'reduced' : 'system')} /> Reduzir animações</label>}
     </section>
   </>
 }

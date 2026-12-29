@@ -4,6 +4,19 @@ import { database } from '../lib/supabase'
 import { Modal } from './Modal'
 import { PreferenceOptions } from './PreferenceOptions'
 
+export function FirstRunPreferences({ onContinue }: { onContinue: () => void }) {
+  useEffect(() => { window.obpcPreferences.set('font','standard') }, [])
+  return <main className="first-run-preferences">
+    <section className="first-run-card stack">
+      <p className="eyebrow">Antes de começar</p>
+      <h1>Personalize o aplicativo</h1>
+      <p>Escolha o tema e o tamanho do texto da Bíblia. O tamanho geral começa no padrão e pode ser alterado depois em Configurações.</p>
+      <div className="settings-grid"><PreferenceOptions onboarding /></div>
+      <button type="button" className="button gold" onClick={onContinue}>Continuar</button>
+    </section>
+  </main>
+}
+
 export function Onboarding() {
   const auth = useAuth()
   const profile = auth.profile
