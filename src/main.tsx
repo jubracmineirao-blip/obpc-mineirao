@@ -2,7 +2,6 @@ import {Publication} from './pages/Publication'
 import { lazy, StrictMode, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
-import { AppSplash } from './components/AppSplash'
 import { PendingApprovalNotification } from './components/PendingApprovalNotification'
 import { AuthPage } from './auth/AuthPage'
 import { AuthProvider, useAuth } from './auth/AuthProvider'
@@ -62,7 +61,7 @@ const Profile = lazy(() => import('./pages/Profile').then(({Profile}) => ({defau
 
 const root = document.querySelector('#root')
 if (!root) throw new Error('Elemento principal ausente')
-createRoot(root).render(<StrictMode><BrowserRouter><AuthProvider><FavoritesProvider><NotificationProvider><AppSplash /><Routes>
+createRoot(root).render(<StrictMode><BrowserRouter><AuthProvider><FavoritesProvider><NotificationProvider><Routes>
   <Route path="/" element={<EntryRoute />} />
   <Route path="/acesso" element={<MemberAccess />} />
   <Route path="/entrar" element={<AuthPage key="login" mode="login" />} />
