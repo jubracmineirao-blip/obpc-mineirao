@@ -1,4 +1,4 @@
-const version = 'obpc-offline-v13'
+const version = 'obpc-offline-v14'
 const staticFiles = [
   '/biblia/livre.json', '/biblia/onbv.json', '/biblia/LICENCA-ONBV.txt', '/biblia/LICENCA.txt', '/icons/acervo/0-0.png',
   '/icons/social/spotify.png', '/icons/social/instagram.png', '/icons/social/facebook.png', '/icons/social/tiktok.png', '/icons/social/youtube.png', '/icons/social/whatsapp.png',

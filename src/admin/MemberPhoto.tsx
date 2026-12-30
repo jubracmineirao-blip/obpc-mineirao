@@ -1,3 +1,1 @@
-import {useEffect,useState} from 'react'
-import {database} from '../lib/supabase'
-export function MemberPhoto({path,name}:{path:unknown;name:string}){const [image,setImage]=useState<{path:string;url:string}>();useEffect(()=>{let active=true;if(typeof path==='string'&&path)void database().storage.from('church-avatars').createSignedUrl(path,120).then(({data})=>{if(active&&data)setImage({path,url:data.signedUrl})});return()=>{active=false}},[path]);return image?.path===path?<img className="birthday-avatar" src={image?.url} alt={'Foto de '+name}/>:<span className="avatar" aria-label="Foto não disponível">{name.trim().slice(0,1)}</span>}
+export function MemberPhoto({name}:{path?:unknown;name:string}){return <span className="avatar" aria-hidden="true">{name.trim().slice(0,1).toLocaleUpperCase('pt-BR') || 'M'}</span>}

@@ -2,7 +2,6 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/AuthProvider'
 import { BirthdayProfile } from '../components/BirthdayProfile'
-import { ProfilePhoto } from '../components/ProfilePhoto'
 import { Feedback } from '../components/ui'
 import { genderOptions } from '../lib/profile'
 import { database, errorMessage } from '../lib/supabase'
@@ -13,7 +12,7 @@ export function CompleteProfile() {
   const [busy, setBusy] = useState(false)
   const [notice, setNotice] = useState<{ text: string; error: boolean }>()
   const profile = auth.profile
-  const complete = Boolean(profile?.birth_date && profile.avatar_path && profile.phone && profile.gender)
+  const complete = Boolean(profile?.birth_date && profile.phone && profile.gender)
 
   useEffect(() => {
     if (complete) navigate('/app', { replace: true })
@@ -59,7 +58,6 @@ export function CompleteProfile() {
       <Link to="/" className="text-button">Sair do cadastro</Link>
       <h1>Complete seu cadastro</h1>
       <p>Antes de entrar no aplicativo, informe os dados abaixo. Você poderá atualizar seu perfil depois.</p>
-      <ProfilePhoto />
       <BirthdayProfile />
       <form className="panel stack" onSubmit={saveContact}>
         <h2>Contato e identificação</h2>
@@ -68,7 +66,7 @@ export function CompleteProfile() {
         <button className="button primary" disabled={busy}>{busy ? 'Salvando…' : 'Salvar contato'}</button>
         {notice && <Feedback error={notice.error}>{notice.text}</Feedback>}
       </form>
-      <p className="muted">O acesso ao aplicativo será liberado quando os quatro itens estiverem preenchidos: foto, data de nascimento, telefone e gênero.</p>
+      <p className="muted">O acesso ao aplicativo será liberado quando a data de nascimento, o telefone e o gênero estiverem preenchidos.</p>
     </div>
   </main>
 }

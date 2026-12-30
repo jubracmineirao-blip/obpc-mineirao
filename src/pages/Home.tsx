@@ -94,7 +94,7 @@ export function Home() {
   const statusText = status === 'blocked' ? 'Seu acesso está bloqueado.' : status === 'rejected' ? 'Seu cadastro não foi aprovado. Entre em contato com a igreja.' : 'Seu cadastro aguarda aprovação da igreja.'
   return <>
     <Onboarding />
-    {approved && auth.profile && (!auth.profile.birth_date || !auth.profile.phone || !auth.profile.avatar_path) && <section className="panel"><p>Se quiser, complete seus dados de perfil.</p><Link className="text-button" to="/app/perfil">Atualizar meu perfil</Link></section>}
+    {approved && auth.profile && (!auth.profile.birth_date || !auth.profile.phone || !auth.profile.gender) && <section className="panel"><p>Se quiser, complete seus dados de perfil.</p><Link className="text-button" to="/app/perfil">Atualizar meu perfil</Link></section>}
     <header className="home-intro"><div><p>{dayGreeting()}</p><h1>{approved ? greeting(auth.profile?.full_name,auth.profile?.gender) : <span aria-label="Boas-vindas à nossa igreja!"><span>Boas-vindas</span><br/><span>À nossa igreja!</span></span>}</h1></div></header>
     {auth.session && !approved && <Feedback>{auth.loading ? 'Verificando seu cadastro…' : auth.failed ? 'Não foi possível verificar o cadastro.' : statusText}
       {!auth.loading && <button className="text-button" onClick={auth.refresh}>Atualizar situação</button>}</Feedback>}

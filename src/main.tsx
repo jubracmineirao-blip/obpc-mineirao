@@ -54,7 +54,7 @@ function AppAccessGate() {
   if (auth.profile.status === 'pending') return <main className="auth-page"><section className="auth-card stack"><h1>Aguardando aprovação</h1><p>Sua solicitação foi recebida. Você poderá usar o aplicativo depois que a gestão aprovar seu cadastro.</p><PendingApprovalNotification /><button className="button secondary" onClick={auth.refresh}>Atualizar situação</button><Link className="button secondary" to="/">Voltar à tela inicial</Link></section></main>
   if (auth.profile.status === 'rejected' || auth.profile.status === 'blocked') return <main className="auth-page"><section className="auth-card stack"><h1>Acesso indisponível</h1><p>{auth.profile.status === 'blocked' ? 'Seu acesso está suspenso. Fale com a gestão da igreja.' : 'Sua solicitação não foi aprovada. Fale com a gestão da igreja.'}</p></section></main>
   if (auth.profile.status !== 'approved') return <main className="auth-page"><Feedback error>Não foi possível confirmar sua aprovação.</Feedback></main>
-  if ((!auth.profile.birth_date || !auth.profile.avatar_path || !auth.profile.phone || !auth.profile.gender) && location.pathname !== '/completar-perfil') return <Navigate to="/completar-perfil" replace />
+  if ((!auth.profile.birth_date || !auth.profile.phone || !auth.profile.gender) && location.pathname !== '/completar-perfil') return <Navigate to="/completar-perfil" replace />
   return <Layout />
 }
 

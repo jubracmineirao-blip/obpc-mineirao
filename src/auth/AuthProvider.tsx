@@ -10,8 +10,6 @@ type Profile = {
   share_photo_with_secretary: boolean
   phone: string | null
   gender: string | null
-  avatar_path: string | null
-  avatar_visible: boolean
   onboarding_completed_at: string | null
   status: 'pending' | 'approved' | 'rejected' | 'blocked'
   role: 'admin' | 'member'
@@ -19,7 +17,7 @@ type Profile = {
 }
 type Assignment = { department_id: string; role: 'member' | 'leader' | 'vice'; can_delete: boolean }
 type AuthState = {
-  session: Session | null; profile: Profile | null; assignments: Assignment[]; avatarUrl: string
+  session: Session | null; profile: Profile | null; assignments: Assignment[]
   loading: boolean; failed: boolean; recovery: boolean; refresh: () => void
   managementMode: boolean; toggleManagement: () => void; clearRecovery: () => void
 }
@@ -54,7 +52,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const client = database()
     void Promise.all([
       (async () => {
-        const common = 'id,full_name,birth_date,phone,gender,avatar_path,avatar_visible,onboarding_completed_at,status,role,prayer_access'
+        const common = 'id,full_name,birth_date,phone,gender,onboarding_completed_at,status,role,prayer_access'
         const result = await client.from('profiles').select(common + ',allow_secretary_contact,share_photo_with_secretary').eq('id',id).maybeSingle()
         if (result.error?.code !== '42703') return result
         return client.from('profiles').select(common).eq('id',id).maybeSingle()
@@ -73,22 +71,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => { active = false }
   }, [id, revision])
   const current = context && id && context.id === id ? context : undefined
-  const path = current?.profile?.avatar_path
-  const [photo,setPhoto] = useState<{ path:string; url:string }>()
-  useEffect(() => {
-    if (!path) return
-    let active = true
-    const refreshPhoto = () => {
-      void database().storage.from('church-avatars').createSignedUrl(path,120).then(({ data }) => {
-        if (active) setPhoto({ path,url:data?.signedUrl ?? '' })
-      }).catch(() => { if (active) setPhoto({ path,url:'' }) })
-    }
-    refreshPhoto()
-    const timer = window.setInterval(refreshPhoto,100000)
-    return () => { active = false; window.clearInterval(timer) }
-  },[path])
   return <Auth.Provider value={{
-    session, profile: current?.profile ?? null, assignments: current?.assignments ?? [], avatarUrl:photo && photo.path === path ? photo.url : '',
+    session, profile: current?.profile ?? null, assignments: current?.assignments ?? [],
     loading: !authReady || Boolean(id && !current), failed: current?.failed ?? false,
     managementMode: current?.profile?.role !== 'admin' || managementId === id, toggleManagement: () => { if(current?.profile?.role === 'admin' && current.profile.status === 'approved') setManagementId(managementId === id ? null : id ?? null) }, recovery, refresh, clearRecovery: () => setRecovery(false),
   }}>{children}</Auth.Provider>

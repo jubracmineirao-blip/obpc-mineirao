@@ -6,7 +6,6 @@ import { useRows, value } from '../lib/data'
 import { database, errorMessage } from '../lib/supabase'
 import { genderOptions } from '../lib/profile'
 import { BirthdayProfile } from '../components/BirthdayProfile'
-import { ProfilePhoto } from '../components/ProfilePhoto'
 import { disablePush } from '../lib/push'
 
 export function Profile() {
@@ -27,7 +26,7 @@ function ProfileForm() {
   const ownDepartments = dept.rows.filter((row) => auth.assignments.some((item) => item.department_id === row.id))
   const requests = useRows('community_requests', { eq: ['kind','account_deletion'] })
   const pendingDeletion = requests.rows.some((row) => row.user_id === profile.id && row.status === 'pending')
-  const profileNeedsCompletion = profile.status === 'approved' && (!profile.birth_date || !profile.avatar_path || !profile.phone || !profile.gender)
+  const profileNeedsCompletion = profile.status === 'approved' && (!profile.birth_date || !profile.phone || !profile.gender)
 
   async function run(key: string, success: string, action: () => Promise<void>) {
     if (busy) return
@@ -77,9 +76,9 @@ function ProfileForm() {
 
   return <>
     <PageHeading title="Meu perfil" />
-    {profileNeedsCompletion && <section className="panel stack"><h2>Complete seu cadastro</h2><p>Para continuar usando o aplicativo, complete sua foto, data de nascimento, telefone e gênero.</p><Link className="button primary" to="/completar-perfil">Completar cadastro</Link></section>}
+    {profileNeedsCompletion && <section className="panel stack"><h2>Complete seu cadastro</h2><p>Para continuar usando o aplicativo, complete sua data de nascimento, telefone e gênero.</p><Link className="button primary" to="/completar-perfil">Completar cadastro</Link></section>}
     <div className="settings-grid">
-      <ProfilePhoto /><BirthdayProfile />
+      <BirthdayProfile />
       <form className="panel stack" onSubmit={save}>
         <h2>Dados pessoais</h2>
         <p>{auth.session?.user.email}</p>

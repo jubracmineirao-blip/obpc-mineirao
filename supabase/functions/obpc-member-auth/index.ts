@@ -37,13 +37,10 @@ Deno.serve(async (request) => {
   if (!url || !serviceKey || !publicKey) return response({ error: 'A autenticaÃ§Ã£o ainda nÃ£o estÃ¡ configurada no servidor.' }, 503)
 
   let body: { action?: Action; full_name?: string; password?: string; birth_date?: string }
-  let avatar: File | null = null
   try {
     if ((request.headers.get('content-type') || '').includes('multipart/form-data')) {
       const form = await request.formData()
       body = { action: String(form.get('action') || '') as Action, full_name: String(form.get('full_name') || ''), password: String(form.get('password') || ''), birth_date: String(form.get('birth_date') || '') }
-      const candidate = form.get('avatar')
-      if (candidate instanceof File) avatar = candidate
     } else body = await request.json()
   } catch { return response({ error: 'Confira os campos e tente novamente.' }, 400) }
   const action = body.action
@@ -57,9 +54,7 @@ Deno.serve(async (request) => {
   if (action === 'register') {
     const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Sao_Paulo' }).format(new Date())
     const date = new Date(`${birthDate}T12:00:00-03:00`)
-    const allowedTypes: Record<string, string> = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/avif': 'avif' }
     if (!/^\d{4}-\d{2}-\d{2}$/.test(birthDate) || Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== birthDate || birthDate < '1900-01-01' || birthDate > today) return response({ error: 'Informe uma data de nascimento válida.' }, 400)
-    if (!avatar || !allowedTypes[avatar.type] || avatar.size < 1 || avatar.size > 5 * 1024 * 1024) return response({ error: 'Anexe uma foto JPG, PNG, WebP ou AVIF de até 5 MB.' }, 400)
   }
 
   const clientIp = (request.headers.get('x-forwarded-for') || request.headers.get('cf-connecting-ip') || 'unknown').split(',')[0].trim()
@@ -100,18 +95,8 @@ Deno.serve(async (request) => {
       return response({ error: 'NÃ£o foi possÃ­vel criar a solicitaÃ§Ã£o. Se vocÃª jÃ¡ se cadastrou, tente entrar com seu nome e senha.' }, 503)
     }
 
-    const extension = ({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/avif': 'avif' } as Record<string, string>)[avatar!.type]
-    const avatarPath = `${data.user.id}/${crypto.randomUUID()}.${extension}`
-    const uploaded = await service.storage.from('church-avatars').upload(avatarPath, avatar!, { contentType: avatar!.type, cacheControl: '0', upsert: false })
-    if (uploaded.error) {
-      await service.auth.admin.deleteUser(data.user.id)
-      console.error('member-auth avatar upload failed', { message: uploaded.error.message })
-      return response({ error: 'Não foi possível salvar sua foto. Confira o arquivo e tente novamente.' }, 503)
-    }
-
-    const { error: profileError } = await service.from('profiles').update({ email: null, avatar_path: avatarPath }).eq('id', data.user.id)
+    const { error: profileError } = await service.from('profiles').update({ email: null }).eq('id', data.user.id)
     if (profileError) {
-      await service.storage.from('church-avatars').remove([avatarPath])
       await service.auth.admin.deleteUser(data.user.id)
       return response({ error: 'NÃ£o foi possÃ­vel salvar a solicitaÃ§Ã£o. Tente novamente.' }, 503)
     }
@@ -122,14 +107,12 @@ Deno.serve(async (request) => {
       auth_email: authEmail,
     })
     if (aliasError) {
-      await service.storage.from('church-avatars').remove([avatarPath])
       await service.auth.admin.deleteUser(data.user.id)
       return response({ error: 'NÃ£o foi possÃ­vel salvar a solicitaÃ§Ã£o. Tente novamente.' }, 503)
     }
 
     const session = await signIn(url, publicKey, authEmail, password)
     if (!session) {
-      await service.storage.from('church-avatars').remove([avatarPath])
       await service.auth.admin.deleteUser(data.user.id)
       return response({ error: 'NÃ£o foi possÃ­vel iniciar o acesso. Tente novamente.' }, 503)
     }
