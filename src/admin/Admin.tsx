@@ -1,5 +1,5 @@
 ﻿import { useEffect, useState, type FormEvent } from 'react'
-import { ArrowLeft, FolderOpen, Pencil, Plus, Trash2 } from 'lucide-react'
+import { ArrowLeft, ArrowRight, CalendarDays, FolderOpen, Pencil, Plus, ShieldCheck, Trash2, UserCheck, UsersRound } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import { useAuth } from '../auth/AuthProvider'
 import { Collection, Feedback, Image, PageHeading } from '../components/ui'
@@ -10,15 +10,16 @@ import { Editor } from './Editor'
 import { Media } from './Media'
 import { ImportContent } from './ImportContent'
 import { Birthdays } from './Birthdays'
-import { SecretaryMembers,SecretaryMetrics } from './Secretary'
+import { SecretaryMembers,SecretaryMembersCount } from './Secretary'
 import { modules, type Module } from './modules'
 import { imageAccept, publicImages, publicImageReference, uploadMedia } from '../lib/media'
+import './AdminDashboard.css'
 
 const groups: [string,string[]][] = [
 ["Página inicial",["home_banners","pastors","service_times"]],
 ["Fotos do In\u00edcio",["gallery","gallery_photos"]],
 ["Avisos e lembretes",["home_reminders","announcements"]],
-["Agenda e eventos",["events","department_programs","calendar_exceptions"]],
+["Agenda e eventos",["events","agenda_recurrences","department_programs","calendar_exceptions"]],
 ["Departamentos",["departments","department_requests","gallery","gallery_photos","department_members"]],
 ["Ensaios",["worship_songs","worship_playlists","worship_playlist_songs","rehearsals","rehearsal_songs","event_songs","worship_videos","schedules"]],
 ["Ação Social",["social_actions","social_campaigns","community_requests"]],
@@ -91,25 +92,26 @@ export function Admin() {
   if (!managementMode) return <Feedback>Ative o modo gestor no menu para administrar o aplicativo.</Feedback>
   if (!options.length && worship.loading) return <Feedback>Verificando permissões…</Feedback>
   if (!options.length) return <Feedback error>Seu cadastro não possui permissão para acessar o painel.</Feedback>
-  return <><PageHeading title="Painel de gestão" /><p className="admin-identity">{admin ? "Thiago e Lauren - Gestores" : profile?.full_name}</p>
+  return <main className={'admin-page' + (!module ? ' admin-home' : '')}>
+    <header className="admin-page-header"><div><span className="category">ÁREA ADMINISTRATIVA</span><PageHeading title="Painel de gestão" /></div><span className="admin-role-badge"><ShieldCheck size={18} aria-hidden="true" />{admin ? 'Gestão geral' : 'Gestão de departamento'}</span></header>
+    <p className="admin-identity">{admin ? "Thiago e Lauren - Gestores" : profile?.full_name}</p>
     {module && <nav className="admin-breadcrumbs" aria-label="Navegação de gestão"><Link to="/app/painel">Painel principal</Link><span>/</span><Link to="/app/painel/controle">Controle do App</Link><span>/</span><span>{selected?.label || ({aprovacoes:"Aprovações",aniversariantes:"Aniversariantes",presentes:"Presentes de aniversário",controle:"Categorias"} as Record<string,string>)[module] || "Gestão"}</span></nav>}
     
     <div className="admin-workspace">
       <div className="admin-content">
         {admin && ['profiles','aprovacoes'].includes(module || '') ? <SecretaryMembers key={module} approvals={module==='aprovacoes'} /> : admin && ['aniversariantes','presentes'].includes(module || '') ? <Birthdays key={module} gifts={module==='presentes'} /> : selected ? <ModulePanel key={selected.table} module={selected} /> : media ? <Media /> : admin && module === "importacao" ? <ImportContent /> : module && module !== "controle" ? <Feedback error>Este módulo não está disponível para o seu acesso.</Feedback> : <>
-          {admin && !module && <SecretaryMetrics />}
           {!module && admin && <div className="admin-primary-areas">
- <Link className="panel management-tool" to="/app/painel/aniversariantes"><h2>Aniversariantes</h2><p>Consultar os aniversários de janeiro a dezembro.</p><span>Abrir →</span></Link>
- <Link className="panel management-tool" to="/app/painel/profiles"><h2>Membros</h2><p>Pesquisar cadastros e administrar informações.</p><span>Abrir →</span></Link>
- <Link className="panel management-tool" to="/app/painel/aprovacoes"><h2>Aprovações</h2><p>Revisar cadastros que aguardam liberação.</p><span>Abrir &rarr;</span></Link>
- <Link className="panel management-tool" to="/app/painel/controle"><h2>Controle do App</h2><p>Escolher uma categoria e suas ferramentas.</p><span>Abrir →</span></Link>
+ <Link className="panel management-tool admin-shortcut" to="/app/painel/aprovacoes"><span className="admin-shortcut-icon"><UserCheck size={22}/></span><span className="admin-shortcut-copy"><h2>Aprovações</h2><p>Analise solicitações de acesso ao aplicativo.</p></span><span className="admin-shortcut-action">Abrir <ArrowRight size={17}/></span></Link>
+ <Link className="panel management-tool admin-shortcut" to="/app/painel/profiles"><span className="admin-shortcut-icon"><UsersRound size={22}/></span><span className="admin-shortcut-copy"><h2>Membros</h2><p>Consulte cadastros e gerencie acessos.</p><SecretaryMembersCount /></span><span className="admin-shortcut-action">Abrir <ArrowRight size={17}/></span></Link>
+ <Link className="panel management-tool admin-shortcut" to="/app/painel/controle"><span className="admin-shortcut-icon"><FolderOpen size={22}/></span><span className="admin-shortcut-copy"><h2>Controle do App</h2><p>Organize as ferramentas por área.</p></span><span className="admin-shortcut-action">Abrir <ArrowRight size={17}/></span></Link>
+ <Link className="panel management-tool admin-shortcut" to="/app/painel/aniversariantes"><span className="admin-shortcut-icon"><CalendarDays size={22}/></span><span className="admin-shortcut-copy"><h2>Aniversariantes</h2><p>Consulte os aniversários ao longo do ano.</p></span><span className="admin-shortcut-action">Abrir <ArrowRight size={17}/></span></Link>
  </div>}
           {module === "controle" && <ManagementNavigation options={options} admin={admin}/>} 
           {!admin && !module && <ManagementNavigation options={options}/>}
         </>}
       </div>
     </div>
-  </>
+  </main>
 }
 
 const statusLabels: Record<string,string> = {pending:'Pendente',approved:'Aprovado',accepted:'Aceito',rejected:'Recusado',blocked:'Suspenso',reviewed:'Analisada'}
@@ -187,6 +189,7 @@ export function ModulePanel({ module, department, recordFilter, defaults, create
   const managerIds = auth.assignments.filter((assignment) => assignment.role !== 'member').map((assignment) => assignment.department_id)
   const select = {
     event_songs:'*,worship_songs(title,department_id),events(title)',
+    rehearsals:'*,departments(title),worship_songs(title),worship_playlists(title)',
     admin_audit:'*,profiles(full_name)',
     department_requests:'*,departments(title)',
     department_members:'*,profiles(full_name),departments(title)',
@@ -281,7 +284,8 @@ export function ModulePanel({ module, department, recordFilter, defaults, create
       {current.map((row) => {
         const canDelete = !module.noDelete && !(department && module.table === 'departments') && (admin || auth.assignments.some((item) => (item.role === 'leader' || (item.role === 'vice' && item.can_delete)) && item.department_id === rowDepartment(row)))
         const own = module.table === 'profiles' && row.id === auth.profile?.id
-        const secondary = [module.table === 'schedules' && nameOf(row) !== value(row, 'assignment') ? value(row, 'assignment') : '', value(row, 'email'), ({draft:'Rascunho',published:'Publicado',archived:'Arquivado'} as Record<string,string>)[value(row,'state')], statusLabels[value(row, 'status')], (row.departments as { title?: string } | undefined)?.title,
+        const rehearsalDetails = module.table === 'rehearsals' ? [row.cancelled ? 'Cancelado' : 'Agendado',value(row,'location'),value(row,'responsible') ? 'Responsável: ' + value(row,'responsible') : '',(row.worship_songs as { title?:string } | null)?.title,(row.worship_playlists as { title?:string } | null)?.title].filter(Boolean).join(' · ') : ''
+        const secondary = [module.table === 'schedules' && nameOf(row) !== value(row, 'assignment') ? value(row, 'assignment') : '', rehearsalDetails, value(row, 'email'), ({draft:'Rascunho',published:'Publicado',archived:'Arquivado'} as Record<string,string>)[value(row,'state')], statusLabels[value(row, 'status')], (row.departments as { title?: string } | undefined)?.title,
           module.table === 'department_members' ? membershipLabels[value(row, 'role')] : '',
           module.table === 'prayer_requests' ? (row.reviewed ? 'Acompanhado' : 'Pendente') : '', formatDate(value(row, 'starts_at'), true)].filter(Boolean).join(' · ')
         return <article key={row.id} className="panel admin-row"><div><h3>{nameOf(row)}</h3>{secondary && <p>{secondary}</p>}

@@ -1,12 +1,32 @@
 import {usePreferences} from '../lib/preferences'
-import {useEffect,useMemo,useState,type FormEvent} from 'react'
+import {useEffect,useMemo,useRef,useState,type FormEvent} from 'react'
 import {External,Feedback} from './ui'
-import { Search, X } from 'lucide-react'
+import { BookOpen, ChevronDown, Search, X } from 'lucide-react'
 import {bibleCredit,bibleLicense} from '../lib/daily-verse'
 import {BibleVerseFavoriteButton} from './Favorites'
 import {bibleEditions,getBibleEdition,validateBible,type BibleBook} from '../lib/bible-editions'
+import './BibleBookPicker.css'
+import './BibleVerseDividers.css'
 export type {BibleBook} from '../lib/bible-editions'
 const normalized=(s:string)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim()
+
+function BookPicker({ books,index,onChange }:{books:BibleBook[];index:number;onChange:(index:number)=>void}){
+ const root=useRef<HTMLDivElement>(null)
+ const [open,setOpen]=useState(false),[filter,setFilter]=useState('')
+ useEffect(()=>{if(!open)return;const close=(event:PointerEvent)=>{if(!root.current?.contains(event.target as Node))setOpen(false)};document.addEventListener('pointerdown',close);return()=>document.removeEventListener('pointerdown',close)},[open])
+ const query=normalized(filter)
+ const sections=[{label:'Antigo Testamento',items:books.slice(0,39).map((book,i)=>({book,index:i}))},{label:'Novo Testamento',items:books.slice(39).map((book,i)=>({book,index:i+39}))}]
+ const choose=(next:number)=>{onChange(next);setFilter('');setOpen(false)}
+ return <div ref={root} className="bible-book-picker">
+  <span className="bible-picker-label">Livro</span>
+  <button type="button" className="bible-book-trigger" aria-haspopup="dialog" aria-expanded={open} onClick={()=>setOpen(!open)}><span><BookOpen size={18} aria-hidden="true" />{books[index]?.name}</span><ChevronDown size={18} aria-hidden="true"/></button>
+  {open&&<div className="bible-book-popover" role="dialog" aria-label="Escolher livro da Bíblia">
+   <label className="bible-book-search"><Search size={18} aria-hidden="true"/><span className="sr-only">Pesquisar um livro bíblico</span><input autoFocus type="search" placeholder="Pesquisar livro…" value={filter} onChange={event=>setFilter(event.target.value)} onKeyDown={event=>{if(event.key==='Escape'){setOpen(false);setFilter('')}}}/><button type="button" aria-label="Fechar seleção de livro" onClick={()=>{setOpen(false);setFilter('')}}><X size={17}/></button></label>
+   <div className="bible-book-results">{sections.map(section=>{const items=section.items.filter(({book})=>normalized(book.name).includes(query));if(!items.length)return null;return <section className="bible-book-section" key={section.label}><h3>{section.label}</h3>{items.map(({book,index:bookIndex})=><button type="button" key={book.id} className={bookIndex===index?'is-current':''} aria-current={bookIndex===index?'true':undefined} onClick={()=>choose(bookIndex)}>{book.name}{bookIndex===index&&<span>Selecionado</span>}</button>)}</section>})}{query&&!sections.some(section=>section.items.some(({book})=>normalized(book.name).includes(query)))&&<p className="muted bible-book-empty">Nenhum livro encontrado.</p>}</div>
+  </div>}
+ </div>
+}
+
 export function BibleReader(){
  const preferences=usePreferences()
  const edition=preferences.bibleEdition || 'livre', size=Number(preferences.bibleSize || 20)
@@ -47,10 +67,10 @@ export function BibleReader(){
  function step(change:number){if(!book)return;const c=chapter+change;if(c<1&&index>0)go(index-1,books[index-1].chapters.length);else if(c>book.chapters.length&&index<65)go(index+1,1);else if(c>=1&&c<=book.chapters.length)go(index,c)}
  return <section className="home-section stack bible-reader"><h2>Bíblia</h2><p className="bible-edition-note">Bíblia Livre</p>{error?<Feedback error>{error}<button className="text-button" onClick={()=>setRetry(retry+1)}>Tentar novamente</button></Feedback>:!book?<Feedback>Carregando Bíblia…</Feedback>:<>
  
- {query.trim()&&<div className="button-row" aria-label="Sugestões de livros">{books.map((b,i)=>({b,i})).filter(({b})=>normalized(b.name).includes(normalized(query))).map(({b,i})=><button className="button secondary" key={b.id} onClick={()=>{go(i,1);setQuery("");document.getElementById("bible-chapter-select")?.focus()}}>{b.name}</button>)}</div>}{message&&<Feedback error>{message}</Feedback>}
- <div className="toolbar bible-controls"><label>Livro<select aria-label="Livro" value={index} onChange={e=>go(Number(e.target.value),1)}><optgroup label="Antigo Testamento">{books.slice(0,39).map((b,i)=><option value={i} key={b.id}>{b.name}</option>)}</optgroup><optgroup label="Novo Testamento">{books.slice(39).map((b,i)=><option value={i+39} key={b.id}>{b.name}</option>)}</optgroup></select></label>
+ <div className="toolbar bible-controls"><BookPicker books={books} index={index} onChange={next=>go(next,1)}/>
  <label>Capítulo<select id="bible-chapter-select" aria-label="Capítulo" value={chapter} onChange={e=>go(index,Number(e.target.value))}>{book.chapters.map((_,i)=><option key={i} value={i+1}>{i+1}</option>)}</select></label>
  <label>Versículo<select aria-label="Versículo" value={verse} onChange={e=>go(index,chapter,Number(e.target.value))}>{book.chapters[chapter-1].map((_,i)=><option key={i} value={i+1}>{i+1}</option>)}</select></label><div className="bible-search-toggle">{searchOpen&&<form className="bible-search toolbar" role="search" onSubmit={search}><label>Pesquisar livro, referência ou texto<input autoFocus type="search" placeholder="João 3:16 ou uma palavra" value={query} onChange={e=>setQuery(e.target.value)} required/></label><button className="button primary">Pesquisar</button></form>}<button type="button" className="icon-button" aria-label={searchOpen?"Fechar pesquisa":"Pesquisar na Bíblia"} title="Pesquisar na Bíblia" aria-expanded={searchOpen} onClick={()=>{setSearchOpen(!searchOpen);setTerm("")}}>{searchOpen?<X size={22}/>:<Search size={22}/>}</button></div></div>
+ {query.trim()&&<div className="bible-book-suggestions" aria-label="Sugestões de livros" aria-live="polite">{books.map((b,i)=>({b,i})).filter(({b})=>normalized(b.name).includes(normalized(query))).map(({b,i})=><button className="button secondary" key={b.id} onClick={()=>{go(i,1);setQuery("");document.getElementById("bible-chapter-select")?.focus()}}>{b.name}</button>)}</div>}{message&&<Feedback error>{message}</Feedback>}
  {term?<section className="stack" aria-label="Resultados da Bíblia"><h3>{results.length} resultados para “{term}”</h3>{results.slice(0,limit).map(r=><button className="panel bible-result" key={r.bi+'-'+r.ci+'-'+r.vi} onClick={()=>go(r.bi,r.ci+1,r.vi+1)}><strong>{books[r.bi].name} {r.ci+1}:{r.vi+1}</strong><span>{r.text}</span></button>)}{results.length>limit&&<button className="button secondary" onClick={()=>setLimit(limit+30)}>Ver mais resultados</button>}<button className="text-button" onClick={()=>setTerm('')}>Voltar à leitura</button></section>:<>
  <article id="bible-reading" data-edition={edition} className="panel bible-chapter" style={{fontSize:size}}><h3>{book.name} {chapter}</h3>{book.chapters[chapter-1].map((text,i)=><p id={'bible-verse-'+(i+1)} key={i} className={verse===i+1?'selected-verse':''}><sup>{i+1}</sup><span className="bible-verse-content"><span className="bible-verse-text">{text||<em>{edition==='livre'&&book.id==='MAR'?'O texto deste versículo está incluído no versículo 18 nesta edição.':'Esta edição não apresenta texto para este versículo.'} <a href={book.id==='MAR'?'https://ebible.org/porbr2018/MRK05.htm':edition==='livre'?'https://ebible.org/porbr2018/ACT28.htm':'https://ebible.org/poronbv/'} target="_blank" rel="noopener noreferrer">Consultar a fonte</a></em>}</span><BibleVerseFavoriteButton edition={edition} bookId={book.id} bookName={book.name} chapter={chapter} verse={i + 1} body={text || ''} /></span></p>)}</article>
  <div className="button-row bible-navigation"><button className="button secondary" disabled={index===0&&chapter===1} onClick={()=>step(-1)}>Capítulo anterior</button><button className="button primary" disabled={index===65&&chapter===book.chapters.length} onClick={()=>step(1)}>Próximo capítulo</button></div></>}

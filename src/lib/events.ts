@@ -13,6 +13,7 @@ export function recurringServices(times: Row[], from: string, until: string, add
   for (let day = from; day < until; day = shiftDay(day,1)) {
     const weekday = new Date(day + 'T12:00:00Z').getUTCDay()
     for (const service of times) {
+      if (service.calendar_enabled === false) continue
       if (Number(service.weekday) !== weekday || !value(service,'service_time')) continue
       result.push({
         id: service.id + '-' + day, title: value(service,'title'), is_public: true,
@@ -24,6 +25,75 @@ export function recurringServices(times: Row[], from: string, until: string, add
   return result
 }
 
+function dateParts(date: string) {
+  const [year, month, day] = date.split('-').map(Number)
+  return { year, month, day }
+}
+
+function dayOfWeek(date: string) {
+  const { year, month, day } = dateParts(date)
+  return new Date(Date.UTC(year, month - 1, day, 12)).getUTCDay()
+}
+
+function weekOfMonth(date: string) {
+  return Math.ceil(dateParts(date).day / 7)
+}
+
+export function agendaRuleOccurrences(rules: Row[], from: string, until: string) {
+  const result: Row[] = []
+  for (let date = from; date < until; date = shiftDay(date, 1)) {
+    for (const rule of rules) {
+      if (rule.active === false || !value(rule, 'starts_on') || date < value(rule, 'starts_on')) continue
+      if (value(rule, 'end_on') && date > value(rule, 'end_on')) continue
+      const start = value(rule, 'starts_on')
+      const kind = value(rule, 'recurrence_type')
+      let occurs = false
+      if (kind === 'monthly_nth_weekday') {
+        occurs = dayOfWeek(date) === Number(rule.weekday) && weekOfMonth(date) === Number(rule.week_of_month)
+      } else if (kind === 'annual_date') {
+        const current = dateParts(date)
+        const origin = dateParts(start)
+        occurs = current.month === origin.month && current.day === origin.day
+      } else if (kind === 'annual_month_weekday') {
+        const current = dateParts(date)
+        const origin = dateParts(start)
+        occurs = current.month === origin.month && dayOfWeek(date) === Number(rule.weekday)
+      } else if (kind === 'date_range') {
+        occurs = Boolean(value(rule, 'end_on')) && date <= value(rule, 'end_on')
+      }
+      if (!occurs) continue
+      const time = value(rule, 'start_time').slice(0, 5)
+      result.push({
+        ...rule,
+        id: `agenda-rule-${rule.id}-${date}`,
+        planned_date: date,
+        starts_at: time ? `${date}T${time}:00-03:00` : null,
+        recurring: true,
+        agenda_rule_id: rule.id,
+      })
+    }
+  }
+  return result
+}
+
+function programDate(row: Row) {
+  const planned = value(row, 'planned_date')
+  if (planned) return planned
+  const instant = Date.parse(value(row, 'starts_at'))
+  return Number.isFinite(instant) ? new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Sao_Paulo' }).format(instant) : ''
+}
+
+export function suppressRegularProgramsOnEventDays(rows: Row[]) {
+  const eventDays = new Set(rows
+    .filter((row) => !row.cancelled && !row.exception && !row.rehearsal && (!row.recurring || row.agenda_rule_id))
+    .map(programDate)
+    .filter(Boolean))
+  return rows.filter((row) => {
+    const isRegular = Boolean(row.rehearsal) || Boolean(row.recurring && !row.agenda_rule_id)
+    return !isRegular || !eventDays.has(programDate(row))
+  })
+}
+
 export function mergePrograms(regular: Row[], published: Row[]) {
   const confirmedTimes = new Set(published.filter((row) => row.category === 'Cultos').map((row) => Date.parse(value(row,'starts_at'))))
   return [...published,...regular.filter((row) => !confirmedTimes.has(Date.parse(value(row,'starts_at'))))]
@@ -32,8 +102,9 @@ export function mergePrograms(regular: Row[], published: Row[]) {
 }
 
 export function upcomingPrograms(rows: Row[], now: number) {
-  const future = rows.filter((row) => !row.cancelled && Date.parse(value(row,'starts_at')) >= now)
-    .sort((a,b) => Date.parse(value(a,'starts_at')) - Date.parse(value(b,'starts_at')))
+  const instant = (row: Row) => Date.parse(value(row,'starts_at') || (value(row,'planned_date') ? value(row,'planned_date') + 'T12:00:00-03:00' : ''))
+  const future = rows.filter((row) => !row.cancelled && instant(row) >= now)
+    .sort((a,b) => instant(a) - instant(b))
   return { nextEvent:future[0], nextService:future.find((row) => row.category === 'Cultos') }
 }
 

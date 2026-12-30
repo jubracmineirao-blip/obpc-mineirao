@@ -2,7 +2,6 @@ import {MemberPhoto} from './MemberPhoto'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useRpc } from '../lib/rpc-data'
-import { useChurchClock } from '../lib/church-clock'
 import { useRows,value,type Row } from '../lib/data'
 import { formatDate } from '../lib/format'
 import { Feedback,Collection } from '../components/ui'
@@ -11,14 +10,11 @@ import { modules } from './modules'
 import { database, errorMessage } from '../lib/supabase'
 import { useAuth } from '../auth/AuthProvider'
 
-export function SecretaryMetrics() {
- const {today}=useChurchClock()
+export function SecretaryMembersCount() {
  const data=useRpc<Record<string,number>>('secretary_metrics',{},{})
- void today
- const labels={members:'Membros cadastrados'}
- if(data.loading)return <Feedback>Carregando indicadores…</Feedback>
- if(data.error)return <Feedback error>{data.error}</Feedback>
- return <div className="metrics">{Object.entries(labels).map(([key,label])=><article className="panel" key={key}><span>{label}</span><strong>{data.data[key] ?? '—'}</strong></article>)}</div>
+ if(data.loading)return <span className="admin-member-count muted">Carregando total de membros…</span>
+ if(data.error)return <span className="admin-member-count muted">Total de membros indisponível</span>
+ return <span className="admin-member-count"><strong>{data.data.members ?? '—'}</strong> membros cadastrados</span>
 }
 
 export function SecretaryMembers({approvals=false}:{approvals?:boolean}) {

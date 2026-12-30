@@ -59,6 +59,15 @@ export const modules: Module[] = [
     title,select('category','Categoria',['Cultos','Congressos','Campanhas','Reuniões','Eventos especiais','Departamentos','Ensaios','Ações sociais']),
     rel('program_id','Programação recorrente para exceção','department_programs','title'),field('program_date','Dia original da ocorrência','date'),dateTime,field('repeat_until','Repetir semanalmente até (opcional)','date'),location,description,image,department,publicField,field('registration_url','Link de inscrição','url'),field('cancelled','Evento cancelado','boolean'),
   ] },
+  { table:'agenda_recurrences',label:'Regras recorrentes da agenda',fields:[
+    title,select('category','Categoria',['Cultos','Congressos','Campanhas','Reuniões','Eventos especiais','Departamentos','Ensaios','Ações sociais']),
+    {...codes('recurrence_type','Repetição',{monthly_nth_weekday:'Todo mês: semana específica e dia da semana',annual_date:'Todo ano: mesma data',annual_month_weekday:'Todo ano: todas as ocorrências deste dia da semana no mês',date_range:'Uma programação com vários dias seguidos'}),defaultValue:'monthly_nth_weekday'},
+    field('starts_on','A partir desta data','date',true),
+    codes('weekday','Dia da semana',{0:'Domingo',1:'Segunda-feira',2:'Terça-feira',3:'Quarta-feira',4:'Quinta-feira',5:'Sexta-feira',6:'Sábado'}),
+    codes('week_of_month','Semana do mês',{1:'1ª semana',2:'2ª semana',3:'3ª semana',4:'4ª semana',5:'5ª semana'}),
+    field('start_time','Horário (opcional)','time'),field('end_on','Repetir até (opcional)','date'),location,description,mandatoryDepartment,{...publicField,defaultValue:true},
+    {...field('active','Regra ativa','boolean'),defaultValue:true},
+  ] },
   { table:'announcements',label:'Avisos',scope:'department',fields:[
     {...title,required:false},description,image,select('category','Categoria',['Geral','Pastores','Louvor','Departamentos','Ação Social','Eventos']),
     field('author_label','Nome do autor para publicação'),field('published_at','Publicar em (Sorocaba)','datetime-local'),
@@ -79,6 +88,7 @@ export const modules: Module[] = [
   { table:'service_times',label:'Horários dos cultos',fields:[title,
     codes('weekday','Dia da semana',{'0':'Domingo','1':'Segunda','2':'Terça','3':'Quarta','4':'Quinta','5':'Sexta','6':'Sábado'}),
     field('service_time','Horário','time',true),
+    {...field('calendar_enabled','Gerar ocorrência na agenda','boolean'),defaultValue:true},
   ] },
   { table:'pastors',label:'Pastores',title:'name',fields:[field('name','Nome','text',true),{...title,required:false},description,{...image,label:'Fotografia do pastor ou pastora'},{...field('position','Ordem de apresentação','number',true),defaultValue:'1'}] },
   { table:'worship_playlists',label:'Repertórios e playlists',scope:'worship',fields:[title,youtube,field('spotify_url','Link da playlist do Spotify','url'),description,{...image,label:'Miniatura oficial (opcional)'},worshipDepartment,

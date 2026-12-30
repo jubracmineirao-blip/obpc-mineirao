@@ -1,18 +1,48 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { DepartmentDetails, InlineManagement } from '../components/InlineManagement'
-import { modules } from '../admin/modules'
-import { Editor } from '../admin/Editor'
 import { Prayer } from './MemberPages'
 import { useAuth } from '../auth/AuthProvider'
 import { CommunityRequest } from '../components/CommunityRequest'
 import { Collection, External, Image, PageHeading } from '../components/ui'
-import { useRows,value,type Row } from '../lib/data'
+import { notifyContentChange, useRows,value,type Row } from '../lib/data'
 import { useChurchClock } from '../lib/church-clock'
 import { churchDate,formatDate } from '../lib/format'
+import { database,errorMessage } from '../lib/supabase'
+import { Feedback } from '../components/ui'
 
 const monthFormat = new Intl.DateTimeFormat('pt-BR',{ month:'long', timeZone:'UTC' })
 const periodOf = (row: Row) => value(row,'action_date') || value(row,'month_key')
+
+function SocialProjectEditor({ department }: { department: Row }) {
+  const [open,setOpen] = useState(false)
+  const [text,setText] = useState(value(department,'about_project'))
+  const [busy,setBusy] = useState(false)
+  const [message,setMessage] = useState<{ text:string; error:boolean }>()
+  useEffect(() => { setText(value(department,'about_project')) },[department.id,department.about_project])
+  async function save(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setBusy(true)
+    setMessage(undefined)
+    try {
+      const { error } = await database().from('departments').update({ about_project:text.trim() || null }).eq('id',department.id).select('id').single()
+      if (error) throw error
+      notifyContentChange('departments')
+      setMessage({ text:'Apresentação do projeto salva.',error:false })
+    } catch (error) { setMessage({ text:errorMessage(error),error:true }) }
+    finally { setBusy(false) }
+  }
+  return <section className="social-project-editor">
+    <div><span className="category">Apresentação pública</span><h2>Sobre o projeto</h2><p className="muted">Edite o texto exibido na página da Ação Social.</p></div>
+    <button type="button" className="button secondary" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Fechar editor' : 'Editar apresentação'}</button>
+    {open && <form className="social-project-form" onSubmit={save}>
+      <label htmlFor="social-project-about">Texto de apresentação<textarea id="social-project-about" value={text} onChange={(event) => setText(event.target.value)} rows={7} maxLength={6000} placeholder="Apresente o trabalho da Ação Social e as formas de buscar apoio." /></label>
+      <small className="muted">As quebras de linha serão mantidas na página pública. Deixe vazio para ocultar esse texto.</small>
+      {message && <Feedback error={message.error}>{message.text}</Feedback>}
+      <button type="submit" className="button primary" disabled={busy}>{busy ? 'Salvando…' : 'Salvar apresentação'}</button>
+    </form>}
+  </section>
+}
 
 export function useActiveCampaigns() {
   const campaigns = useRows('social_campaigns',{limit:60})
@@ -29,16 +59,14 @@ export function Social() {
   const socialDepartment = useRows('departments',{eq:['is_social',true],limit:1}).rows[0]
   const actions = useRows('social_actions',{ order:'month_key', limit:144 })
   const info = useRows('church_settings',{limit:1}).rows[0]
-  const [aboutEditing,setAboutEditing]=useState(false)
   const [year,setYear] = useState('')
   const currentYear = useChurchClock().today.slice(0,4)
   const years = Array.from(new Set([currentYear,"2027",...actions.rows.map((row) => periodOf(row).slice(0,4)).filter((candidate) => /^\d{4}$/.test(candidate))])).sort()
   const selected = years.includes(year) ? year : ''
   return <>
     <PageHeading title="Ação Social - Vila Mineirão">{value(socialDepartment,'description') || value(info,'social_description')}</PageHeading>
-    {socialDepartment && <InlineManagement department={socialDepartment.id} tables={['social_campaigns','social_actions','community_requests','announcements','events','gallery','gallery_photos']} title="Gerenciar Ação Social">
-      <button className="button secondary" onClick={()=>setAboutEditing(!aboutEditing)}>{aboutEditing?'Fechar edição':'Editar apresentação do projeto'}</button>
-      {aboutEditing&&<Editor module={modules.find(m=>m.table==='departments')!} row={socialDepartment} onSaved={()=>{setAboutEditing(false);window.dispatchEvent(new CustomEvent('obpc:content-changed',{detail:'departments'}))}}/>}
+    {socialDepartment && <InlineManagement department={socialDepartment.id} tables={['social_campaigns','social_actions','community_requests','announcements','events','gallery','gallery_photos']} title="Gerenciar Ação Social" selectionStyle="groups">
+      <SocialProjectEditor department={socialDepartment} />
       <DepartmentDetails row={socialDepartment} />
     </InlineManagement>}
     <div>

@@ -36,7 +36,14 @@ export function AuthPage({ mode }: { mode: Mode }) {
         const result = await database().functions.invoke<{ access_token: string; refresh_token: string }>('obpc-member-auth', {
           body: { action: mode === 'cadastro' ? 'register' : 'login', full_name: fullName, password, ...(mode === 'cadastro' ? { birth_date: birthDate } : {}) },
         })
-        if (result.error) throw new Error(mode === 'login' ? 'Nome ou senha incorretos. Confira os dados e tente novamente.' : 'Não foi possível enviar a solicitação. Confira os dados e tente novamente.')
+        if (result.error) {
+          const response = (result.error as { context?: unknown }).context
+          if (response instanceof Response) {
+            const body = await response.clone().json().catch(() => null) as { error?: unknown } | null
+            if (typeof body?.error === 'string' && body.error.trim()) throw new Error(body.error)
+          }
+          throw new Error(mode === 'login' ? 'Nome ou senha incorretos. Confira os dados e tente novamente.' : 'Não foi possível enviar a solicitação. Confira os dados e tente novamente.')
+        }
         if (!result.data?.access_token || !result.data?.refresh_token) throw new Error('Não foi possível iniciar seu acesso. Tente novamente.')
         const { error } = await client().setSession({ access_token: result.data.access_token, refresh_token: result.data.refresh_token })
         if (error) throw error

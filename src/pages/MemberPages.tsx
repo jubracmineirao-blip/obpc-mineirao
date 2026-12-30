@@ -74,7 +74,7 @@ export function Department() {
         ...(admin ? ['departments','department_members'] : []),'events','department_programs','announcements','gallery','gallery_photos','schedules','department_requests',
         ...(row.is_worship ? ['worship_playlists','worship_playlist_songs','worship_songs','rehearsals','rehearsal_songs','worship_videos','event_songs'] : []),
         ...(row.is_social ? ['social_campaigns','social_actions','community_requests'] : []),
-      ]}>{!admin && <DepartmentDetails row={row} />}{row.is_worship ? <><ActivatePlaylist department={row} /><PublishVideo department={row.id}/></> : null}</InlineManagement>}
+      ]} selectionStyle="groups">{!admin && <DepartmentDetails row={row} />}{row.is_worship ? <><ActivatePlaylist department={row} /><PublishVideo department={row.id}/></> : null}</InlineManagement>}
       {row?.is_social === true && <div className="button-row social-department-link"><Link className="button primary" to="/app/acao-social">{"Abrir A\u00e7\u00e3o Social"}</Link></div>}
       {isTocando && <section className="panel stack tocando-project"><div><p className="eyebrow">TOCANDO PARA CRISTO</p><h2>CURSO DE VIOLÃO</h2></div>
         <p>O Projeto Tocando para Cristo oferece oportunidades para pessoas que desejam aprender a tocar instrumentos musicais.</p>
@@ -128,7 +128,7 @@ export function Worship() {
           </section>
           <PublishVideo department={id} compact />
         </div>}
-        <InlineManagement department={id} title="Gerenciar Louvor" tables={['worship_playlists','worship_playlist_songs','worship_songs','rehearsals','rehearsal_songs','worship_videos','schedules','announcements','events','gallery','gallery_photos']}>
+        <InlineManagement department={id} title="Gerenciar Louvor" selectionStyle="groups" tables={['worship_playlists','worship_playlist_songs','worship_songs','rehearsals','rehearsal_songs','worship_videos','schedules','announcements','events','gallery','gallery_photos']}>
           <DepartmentDetails row={department.rows[0]} />
         </InlineManagement>
         <WorshipContent department={id} />
