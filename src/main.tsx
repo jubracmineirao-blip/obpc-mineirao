@@ -32,7 +32,8 @@ if (backendUrl) {
   document.head.append(link)
 }
 
-function EntryRoute(){const auth=useAuth(),location=useLocation();const [firstRun,setFirstRun]=useState(()=>{try{return localStorage.getItem('obpc-first-run-preferences-v1')!=='done'}catch{return true}});if(auth.loading)return <Feedback>Verificando sua sessão…</Feedback>;if(auth.session&&auth.profile?.status==='approved'&&location.pathname==='/')return <Navigate to='/app' replace/>;if(auth.session&&location.pathname==='/entrar')return <Navigate to='/app' replace/>;if((!auth.session||auth.session.user.is_anonymous)&&firstRun)return <FirstRunPreferences onContinue={()=>{try{localStorage.setItem('obpc-first-run-preferences-v1','done')}catch{}setFirstRun(false)}}/>;return <Welcome/>}
+function SessionLoading({message}:{message:string}){return <main className="session-loading-page"><section className="session-loading-card" role="status" aria-live="polite" aria-busy="true"><img src="/icons/obpc-app-original.png" alt="OBPC Vila Mineirão"/><span className="session-loading-spinner" aria-hidden="true"/><div><strong>Preparando seu acesso</strong><p>{message}</p></div></section></main>}
+function EntryRoute(){const auth=useAuth(),location=useLocation();const [firstRun,setFirstRun]=useState(()=>{try{return localStorage.getItem('obpc-first-run-preferences-v1')!=='done'}catch{return true}});if(auth.loading)return <SessionLoading message="Conferindo sua sessão com segurança."/>;if(auth.session&&auth.profile?.status==='approved'&&location.pathname==='/')return <Navigate to='/app' replace/>;if(auth.session&&location.pathname==='/entrar')return <Navigate to='/app' replace/>;if((!auth.session||auth.session.user.is_anonymous)&&firstRun)return <FirstRunPreferences onContinue={()=>{try{localStorage.setItem('obpc-first-run-preferences-v1','done')}catch{}setFirstRun(false)}}/>;return <Welcome/>}
 function MemberAccess() {
   return <main className="auth-page">
     <Link to="/" className="text-button">{'Voltar ao in\u00edcio'}</Link>
@@ -48,7 +49,7 @@ function MemberAccess() {
 function AppAccessGate() {
   const auth = useAuth()
   const location = useLocation()
-  if (auth.loading) return <main className="auth-page"><Feedback>Verificando sua solicitação…</Feedback></main>
+  if (auth.loading) return <SessionLoading message="Verificando sua solicitação de acesso." />
   if (!auth.session) return <Navigate to="/acesso" replace />
   if (!auth.profile) return <main className="auth-page"><section className="auth-card stack"><h1>Não foi possível localizar seu cadastro</h1><p>Volte à Área do membro e solicite o acesso novamente.</p><Link className="button primary" to="/acesso">Voltar à Área do membro</Link></section></main>
   if (auth.profile.status === 'pending') return <main className="auth-page"><section className="auth-card stack"><h1>Aguardando aprovação</h1><p>Sua solicitação foi recebida. Você poderá usar o aplicativo depois que a gestão aprovar seu cadastro.</p><PendingApprovalNotification /><button className="button secondary" onClick={auth.refresh}>Atualizar situação</button><Link className="button secondary" to="/">Voltar à tela inicial</Link></section></main>

@@ -1,9 +1,9 @@
-import { useAuth } from '../auth/AuthProvider'
+import { UserRound } from 'lucide-react'
+
+export function AnonymousAvatar({ className = 'avatar' }: { className?: string }) {
+  return <span className={className} aria-hidden="true"><UserRound className="avatar-person-icon" size="62%" strokeWidth={2.2} /></span>
+}
 
 export function Avatar() {
-  const { profile } = useAuth()
-  const initials = (profile?.full_name.trim().split(/\s+/).filter(Boolean).slice(0,2).map((name) => name[0].toLocaleUpperCase('pt-BR')).join('')) || 'OB'
-  return <span className="avatar" aria-hidden="true">
-    {initials}
-  </span>
+  return <AnonymousAvatar />
 }
