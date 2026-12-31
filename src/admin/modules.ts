@@ -61,7 +61,7 @@ export const modules: Module[] = [
   ] },
   { table:'agenda_recurrences',label:'Regras recorrentes da agenda',fields:[
     title,select('category','Categoria',['Cultos','Congressos','Campanhas','Reuniões','Eventos especiais','Departamentos','Ensaios','Ações sociais']),
-    {...codes('recurrence_type','Repetição',{monthly_nth_weekday:'Todo mês: semana específica e dia da semana',annual_date:'Todo ano: mesma data',annual_month_weekday:'Todo ano: todas as ocorrências deste dia da semana no mês',date_range:'Uma programação com vários dias seguidos'}),defaultValue:'monthly_nth_weekday'},
+    {...codes('recurrence_type','Repetição',{monthly_nth_weekday:'Todo mês: semana específica e dia da semana',annual_date:'Todo ano: mesma data',annual_month_weekday:'Todo ano: todas as ocorrências deste dia da semana no mês',annual_last_weekday:'Todo ano: última ocorrência deste dia da semana no mês',date_range:'Uma programação com vários dias seguidos'}),defaultValue:'monthly_nth_weekday'},
     field('starts_on','A partir desta data','date',true),
     codes('weekday','Dia da semana',{0:'Domingo',1:'Segunda-feira',2:'Terça-feira',3:'Quarta-feira',4:'Quinta-feira',5:'Sexta-feira',6:'Sábado'}),
     codes('week_of_month','Semana do mês',{1:'1ª semana',2:'2ª semana',3:'3ª semana',4:'4ª semana',5:'5ª semana'}),

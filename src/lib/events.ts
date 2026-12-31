@@ -58,6 +58,11 @@ export function agendaRuleOccurrences(rules: Row[], from: string, until: string)
         const current = dateParts(date)
         const origin = dateParts(start)
         occurs = current.month === origin.month && dayOfWeek(date) === Number(rule.weekday)
+      } else if (kind === 'annual_last_weekday') {
+        const current = dateParts(date)
+        const origin = dateParts(start)
+        const nextOccurrence = new Date(Date.UTC(current.year, current.month - 1, current.day + 7, 12))
+        occurs = current.month === origin.month && dayOfWeek(date) === Number(rule.weekday) && nextOccurrence.getUTCMonth() !== current.month - 1
       } else if (kind === 'date_range') {
         occurs = Boolean(value(rule, 'end_on')) && date <= value(rule, 'end_on')
       }

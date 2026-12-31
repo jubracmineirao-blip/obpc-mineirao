@@ -136,7 +136,7 @@ export function Editor({ module, row, department, onSaved, defaults = {} }: { mo
         const type = String(values.recurrence_type || '')
         const start = String(values.starts_on || '')
         const end = String(values.end_on || '')
-        if (!['monthly_nth_weekday','annual_date','annual_month_weekday','date_range'].includes(type)) throw new Error('Escolha como esta programação deve se repetir.')
+        if (!['monthly_nth_weekday','annual_date','annual_month_weekday','annual_last_weekday','date_range'].includes(type)) throw new Error('Escolha como esta programação deve se repetir.')
         if (!start) throw new Error('Informe a primeira data da programação.')
         if (end && end < start) throw new Error('A data final precisa ser igual ou posterior à primeira data.')
         if (type === 'date_range' && !end) throw new Error('Informe o último dia desta programação.')
@@ -219,6 +219,7 @@ export function Editor({ module, row, department, onSaved, defaults = {} }: { mo
         : field.name === 'starts_on' ? 'A regra só cria ocorrências a partir desta data.'
         : field.name === 'weekday' && recurrenceType === 'monthly_nth_weekday' ? 'Por exemplo: domingo para a reunião do 4º domingo de cada mês.'
         : field.name === 'weekday' && recurrenceType === 'annual_month_weekday' ? 'Serão incluídas todas as ocorrências deste dia da semana no mês definido pela primeira data.'
+        : field.name === 'weekday' && recurrenceType === 'annual_last_weekday' ? 'Será incluída somente a última ocorrência deste dia da semana no mês definido pela primeira data.'
         : field.name === 'week_of_month' ? 'A opção 5ª semana só gera evento nos meses que realmente tenham esse dia pela quinta vez.'
         : field.name === 'start_time' ? 'Se o horário ainda não foi definido, deixe em branco. O evento aparecerá como horário a confirmar.'
         : field.name === 'end_on' && recurrenceType !== 'date_range' ? 'Opcional. Deixe em branco para manter a regra sem data de encerramento.'
