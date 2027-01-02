@@ -45,7 +45,7 @@ export const modules: Module[] = [
   { table:'profiles', label:'Integrantes', title:'full_name', noCreate:true, noDelete:true, fields:[
     field('full_name','Nome completo','text',true),field('phone','Telefone (opcional)','text'),field('birth_date','Data de nascimento','date'),field('registration_number','Matrícula oficial'),field('church_office','Cargo eclesiástico'),field('joined_on','Data de ingresso','date'),
     codes('status','Situação',{pending:'Pendente',approved:'Aprovado',rejected:'Recusado',blocked:'Bloqueado'}),
-    codes('role','Acesso geral',{member:'Integrante',admin:'Administrador'}),field('prayer_access','Pode acessar pedidos de oração','boolean'),
+    codes('role','Acesso geral no aplicativo',{member:'Integrante',admin:'Administrador geral'}),field('prayer_access','Pode acessar pedidos de oração','boolean'),
   ] },
   { table:'departments',label:'Departamentos',fields:[
     {...title,required:false}, description, field('about_project','Sobre o Nosso Projeto (Ação Social)','textarea'), image, field('leadership_image_url','Fotografia da liderança','image'),field('vice_image_url','Fotografia da vice-liderança (separada)','image'), field('leader_label','Nome público da liderança'), field('vice_label','Nome público da vice-liderança'),
